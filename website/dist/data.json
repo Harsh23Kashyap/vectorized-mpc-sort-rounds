@@ -1,0 +1,1216 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "claims": [
+  {
+   "id": "C1",
+   "text": "The vectorized bitonic sort matched the sealed prediction on 60 of 60 inputs, 12 of 12 at each n from 16 to 256.",
+   "display_values": [
+    "60",
+    "60",
+    "12",
+    "12",
+    "16",
+    "256"
+   ]
+  },
+  {
+   "id": "C2",
+   "text": "Vectorized rounds were 80, 120, 168, 224 and 288 at n = 16, 32, 64, 128 and 256, equal to 8 x k(k+1)/2.",
+   "display_values": [
+    "80",
+    "120",
+    "168",
+    "224",
+    "288",
+    "16",
+    "32",
+    "64",
+    "128",
+    "256",
+    "8"
+   ]
+  },
+  {
+   "id": "C3",
+   "text": "The element-wise control took 640, 1920, 5376, 14336 and 36864 rounds, a ratio of n/2 over the vectorized sort on 60 of 60 inputs.",
+   "display_values": [
+    "640",
+    "1920",
+    "5376",
+    "14336",
+    "36864",
+    "2",
+    "60",
+    "60"
+   ]
+  },
+  {
+   "id": "C4",
+   "text": "Both sorts sent the same bytes: 15360, 46080, 129024, 344064 and 884736.",
+   "display_values": [
+    "15360",
+    "46080",
+    "129024",
+    "344064",
+    "884736"
+   ]
+  },
+  {
+   "id": "C5",
+   "text": "Each vectorized sort made k(k+1)/2 cmp-swp calls at 8 rounds per call on 60 of 60 inputs.",
+   "display_values": [
+    "2",
+    "8",
+    "60",
+    "60"
+   ]
+  },
+  {
+   "id": "C6",
+   "text": "An independent validator passed 16 of 16 checks and rejected 8 of 8 planted corruptions.",
+   "display_values": [
+    "16",
+    "16",
+    "8",
+    "8"
+   ]
+  },
+  {
+   "id": "C7",
+   "text": "A clean rerun gave 0 differences over 21 field paths, with byte-identical output files.",
+   "display_values": [
+    "0",
+    "21"
+   ]
+  },
+  {
+   "id": "C8",
+   "text": "With 0 failures in 60 inputs, the 95% upper bound on the failure rate is 5%, exactly at the sealed floor.",
+   "display_values": [
+    "0",
+    "60",
+    "95%",
+    "5%"
+   ]
+  },
+  {
+   "id": "C9",
+   "text": "At the primitive level, Listing 1 took 8n rounds and Listing 2 took 8 rounds in 9 of 9 baseline runs, with equal bytes and 0 of 1008 output mismatches.",
+   "display_values": [
+    "1",
+    "8",
+    "2",
+    "8",
+    "9",
+    "9",
+    "0",
+    "1008"
+   ]
+  },
+  {
+   "id": "C10",
+   "text": "The Section 5.3 virtual-vector example matched the plaintext reference on 10 of 10 positions.",
+   "display_values": [
+    "5.3",
+    "10",
+    "10"
+   ]
+  },
+  {
+   "id": "C11",
+   "text": "This checks a Python model's round and byte accounting, not the CryptDough C++ engine; the Section 7 timings are unrun.",
+   "display_values": [
+    "7"
+   ]
+  }
+ ],
+ "cases": [
+  {
+   "seed": 1000,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1005,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1010,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1015,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1020,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1025,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1030,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1035,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1040,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1045,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1050,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1055,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1001,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1006,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1011,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1016,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1021,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1026,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1031,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1036,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1041,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1046,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1051,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1056,
+   "k": 5,
+   "n": 32,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 120,
+   "vectorized": {
+    "rounds": 120,
+    "bytes": 46080,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 1920,
+    "bytes": 46080,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1002,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1007,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1012,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1017,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1022,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1027,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1032,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1037,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1042,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1047,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1052,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1057,
+   "k": 6,
+   "n": 64,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 168,
+   "vectorized": {
+    "rounds": 168,
+    "bytes": 129024,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 5376,
+    "bytes": 129024,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1003,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1008,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1013,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1018,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1023,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1028,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1033,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1038,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1043,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1048,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1053,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1058,
+   "k": 7,
+   "n": 128,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 224,
+   "vectorized": {
+    "rounds": 224,
+    "bytes": 344064,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 14336,
+    "bytes": 344064,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1004,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1009,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1014,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1019,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1024,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1029,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1034,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1039,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1044,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1049,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1054,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1059,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  }
+ ],
+ "validation": {
+  "passed": true,
+  "primary_endpoint": 60,
+  "of": 60
+ },
+ "data_sha256": "4e73b0d8e788b844b2d70df36781d9fc165585b888b9d69a62ac2de1a26cec1d"
+}

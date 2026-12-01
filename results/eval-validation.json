@@ -1,0 +1,174 @@
+{
+ "validator": "validate/validate_eval.py",
+ "inputs": {
+  "results/eval/run-1/eval.jsonl": "003b8fc86e5e0703093f9abc470c6a031c2802c4488952aa2656e35a9eb2265d",
+  "results/eval/run-1/progress.jsonl": "17f54d38914804777207efae6a606512f18bb918f8a504fb69ff4abbd29d4c7e",
+  "results/eval/run-1/receipt-eval.json.gz": "a78bbc044f351595149fd7dc5aaee606dc90dca738c35e35a08e00ef53397d4d"
+ },
+ "passed": true,
+ "checks": [
+  {
+   "name": "row count is 60",
+   "ok": true,
+   "detail": "60 rows"
+  },
+  {
+   "name": "cohort membership is seeds 1000 to 1059, no duplicates",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "rows in seed order",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "progress.jsonl seeds and pass flags equal eval.jsonl in order",
+   "ok": true,
+   "detail": "60 progress rows"
+  },
+  {
+   "name": "k = 4 + (seed mod 5) and n = 2^k on every row",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "12 rows at each n in {16, 32, 64, 128, 256}",
+   "ok": true,
+   "detail": "{16: 12, 32: 12, 64: 12, 128: 12, 256: 12}"
+  },
+  {
+   "name": "stored predictions equal the protocol formula",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "stored pass flag equals recomputed pass",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "stored mechanism_ok equals recomputed mechanism check",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "element-wise rounds and calls equal 8 x (n/2) x k(k+1)/2 and (n/2) x k(k+1)/2",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "round ratio element-wise over vectorized equals n/2",
+   "ok": true,
+   "detail": "bad seeds []"
+  },
+  {
+   "name": "recomputed primary endpoint meets target 60 of 60",
+   "ok": true,
+   "detail": "60 of 60"
+  },
+  {
+   "name": "receipt exit code 0, not timed out",
+   "ok": true,
+   "detail": ""
+  },
+  {
+   "name": "receipt input hashes equal sealed hashes for src/ and scripts/",
+   "ok": true,
+   "detail": "mismatched []"
+  },
+  {
+   "name": "sealed files unchanged on disk",
+   "ok": true,
+   "detail": "changed []"
+  },
+  {
+   "name": "extension-run.json endpoint equals recomputed",
+   "ok": true,
+   "detail": "reported 60 of 60"
+  }
+ ],
+ "corruption_tests": [
+  {
+   "name": "reorder two rows",
+   "rejected": true,
+   "failed_checks": [
+    "rows in seed order",
+    "progress.jsonl seeds and pass flags equal eval.jsonl in order"
+   ]
+  },
+  {
+   "name": "vectorized rounds score change (+8)",
+   "rejected": true,
+   "failed_checks": [
+    "stored pass flag equals recomputed pass",
+    "round ratio element-wise over vectorized equals n/2",
+    "recomputed primary endpoint meets target 60 of 60"
+   ]
+  },
+  {
+   "name": "element-wise bytes change (-192)",
+   "rejected": true,
+   "failed_checks": [
+    "stored pass flag equals recomputed pass",
+    "recomputed primary endpoint meets target 60 of 60"
+   ]
+  },
+  {
+   "name": "membership change: drop one seed",
+   "rejected": true,
+   "failed_checks": [
+    "row count is 60",
+    "cohort membership is seeds 1000 to 1059, no duplicates",
+    "rows in seed order",
+    "12 rows at each n in {16, 32, 64, 128, 256}",
+    "recomputed primary endpoint meets target 60 of 60"
+   ]
+  },
+  {
+   "name": "membership change: replace seed 1003 with 2003",
+   "rejected": true,
+   "failed_checks": [
+    "cohort membership is seeds 1000 to 1059, no duplicates",
+    "rows in seed order"
+   ]
+  },
+  {
+   "name": "label flip: pass true to false",
+   "rejected": true,
+   "failed_checks": [
+    "stored pass flag equals recomputed pass"
+   ]
+  },
+  {
+   "name": "label flip: sorted true to false without pass change",
+   "rejected": true,
+   "failed_checks": [
+    "stored pass flag equals recomputed pass",
+    "recomputed primary endpoint meets target 60 of 60"
+   ]
+  },
+  {
+   "name": "split change: wrong k for one row",
+   "rejected": true,
+   "failed_checks": [
+    "k = 4 + (seed mod 5) and n = 2^k on every row"
+   ]
+  }
+ ],
+ "recomputed": {
+  "primary_endpoint": 60,
+  "of": 60,
+  "per_size": {
+   "16": "12 of 12",
+   "32": "12 of 12",
+   "64": "12 of 12",
+   "128": "12 of 12",
+   "256": "12 of 12"
+  },
+  "mechanism_ok": 60,
+  "elementwise_formula_ok": 60,
+  "ratio_ok": 60
+ },
+ "not_checked": "sortedness is a stored boolean; eval.jsonl holds no output vectors, so the validator cannot re-open the sort output itself"
+}

@@ -1,0 +1,4 @@
+{"slug": "study-032", "institution": "Boston University", "area": "secure multiparty computation", "accent": "#1f1f5f",
+ "type_pairing": "PT Serif headings and text / PT Mono round counts, byte counts and seed ids",
+ "archetype": "network sheet: question, paper claim, finding and control beside one saved run's bitonic network, then the paper half beside our half under setting-named headings, then a sort bench with case list, evidence sheet, compare picker and export, one rounds-against-n chart, then closed disclosures",
+ "signature": "round clock: a strip of call ticks under the n = 16 bitonic network, element-wise against vectorized at the same width"}

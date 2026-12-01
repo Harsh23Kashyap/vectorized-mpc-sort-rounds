@@ -1,0 +1,17 @@
+{
+  "base": "/",
+  "readySelector": "#app[data-ready]",
+  "retrySelector": "#retry",
+  "errorSelector": "#error",
+  "storageKeys": ["study-032-bench"],
+  "steps": [
+    {"name": "choose an n = 256 run", "actions": [{"select": ["#case", "1004"]}], "expect": [{"text": ["#evidence", "288"]}, {"text": ["#evidence", "36,864"]}]},
+    {"name": "compare with an n = 16 run", "actions": [{"select": ["#compare", "1000"]}], "expect": [{"text": ["#comparison", "640"]}, {"text": ["#comparison", "seed 1000"]}]},
+    {"name": "open the limits", "actions": [{"click": "#limits summary"}], "expect": [{"visible": "#limits p"}]},
+    {"name": "play the layers", "actions": [{"click": "#play"}, {"wait": 600}], "expect": [{"text": ["#playstate", "playing"]}]}
+  ],
+  "motion": {"reducedExpect": [{"hidden": "#play"}, {"visible": "#motion-note"}], "play": "#play", "pausedExpect": [{"text": ["#playstate", "paused"]}]},
+  "export": {"before": [{"select": ["#case", "1004"]}, {"select": ["#compare", "1000"]}], "trigger": "#export", "checker": "python3 website/tools/check_export.py {file} website/dist/data.json"},
+  "colorSchemes": ["dark"],
+  "minTabStops": 8
+}

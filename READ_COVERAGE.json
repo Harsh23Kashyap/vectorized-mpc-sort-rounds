@@ -1,0 +1,85 @@
+{
+  "paper": {
+    "title": "CryptDough: A Unified Analytics Engine for Secure Multiparty Computation",
+    "version": "arXiv v1",
+    "url": "https://arxiv.org/abs/2608.17529v1",
+    "pdf_sha256": "214dd322a1555bbd417fceff0aaf765b3c9a810213566101b00fe6554e121c7a"
+  },
+  "depth": "express",
+  "sections_read": [
+    "Abstract",
+    "1 Introduction",
+    "1.1 Limitations of existing systems",
+    "1.2 Technical challenges and contributions",
+    "5 Data parallelism and virtual vectors (5.1 to 5.4)",
+    "6 System implementation (scalability and fault tolerance paragraph)",
+    "7 Evaluation (7.1, 7.2, 7.3)"
+  ],
+  "pages_total": 22,
+  "pages_read": 7,
+  "pages_skimmed": 15,
+  "pages_read_list": [
+    1,
+    2,
+    8,
+    9,
+    10,
+    11,
+    12
+  ],
+  "figures_total": 32,
+  "figures_inspected": [
+    "vv-control-flow.png (virtual-vector figure, part a)",
+    "vv-result.png (virtual-vector figure, part c)",
+    "Listing 1 non-vectorized cmp-swp (text)",
+    "Listing 2 vectorized cmp-swp (text)",
+    "Listing 3 virtual-vector cmp-swp (text)",
+    "Table: competitors (text)",
+    "Table: Pigeon comparison (text)",
+    "Table: Piranha comparison (text)",
+    "Table: MP-SPDZ comparison (text)"
+  ],
+  "code": {
+    "repo": "https://github.com/CASP-Systems-BU/CryptDough",
+    "commit": "d7bb01dd3191f78a0e3785e6bd53a7906dd5745d",
+    "license": "AGPL-3.0",
+    "files_read": [
+      {
+        "path": "LICENSE",
+        "lines": 661
+      },
+      {
+        "path": "include/core/protocols/interface/protocol_circuits.h (lines 303 to 450)",
+        "lines": 148
+      },
+      {
+        "path": "include/core/containers/b_shared_vector.h (lines 615 to 705)",
+        "lines": 91
+      },
+      {
+        "path": "include/core/protocols/replicated_3pc.h (lines 280 to 305)",
+        "lines": 26
+      }
+    ]
+  },
+  "excluded": [
+    {
+      "path": "Sections 2, 3, 4 and 8 (overview, threat models, abstractions, related work)",
+      "reason": "express depth; skimmed by heading and grep only, nothing claimed from them"
+    },
+    {
+      "path": "Appendices B to F",
+      "reason": "express depth; not part of the reproduced result"
+    },
+    {
+      "path": "CryptDough C++ sources",
+      "reason": "only the comparison circuit, the comparison operators and the 3PC AND gate were read; the rest of the C++ sources were not"
+    }
+  ],
+  "open_questions": [
+    "Answered 2026-12-01 from the source: log-depth compare = bit_same (6 AND levels for 64-bit words) plus 1 AND, plus 1 OR on packed sign bits for signed shares; the linear circuit behind USE_LINEAR_CIRCUIT_FOR_COMPARISON was only partly read.",
+    "Does virtual-vector index translation add any communication, or only local work? The paper says translation is computed analytically; no number is given.",
+    "The paper gives no measured round counts for Listings 1 and 2; only the big-O captions."
+  ],
+  "figures_total_note": "32 image files in the arXiv source bundle (subfigures counted separately); listings and tables are not counted"
+}

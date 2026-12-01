@@ -1,0 +1,10 @@
+{"kind": "cmp_swp", "n": 16, "seed": 0, "listing1": {"rounds": 128, "bytes": 3072, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 3072, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 16, "seed": 1, "listing1": {"rounds": 128, "bytes": 3072, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 3072, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 16, "seed": 2, "listing1": {"rounds": 128, "bytes": 3072, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 3072, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 64, "seed": 0, "listing1": {"rounds": 512, "bytes": 12288, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 12288, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 64, "seed": 1, "listing1": {"rounds": 512, "bytes": 12288, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 12288, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 64, "seed": 2, "listing1": {"rounds": 512, "bytes": 12288, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 12288, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 256, "seed": 0, "listing1": {"rounds": 2048, "bytes": 49152, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 49152, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 256, "seed": 1, "listing1": {"rounds": 2048, "bytes": 49152, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 49152, "mismatches": 0}}
+{"kind": "cmp_swp", "n": 256, "seed": 2, "listing1": {"rounds": 2048, "bytes": 49152, "mismatches": 0}, "listing2": {"rounds": 8, "bytes": 49152, "mismatches": 0}}
+{"kind": "virtual_vector_example", "w1": [0, 2, 4, 6], "w2": [3, 5, 7, 9], "rounds_per_cluster": [8, 8], "bytes_virtual": 768, "bytes_copy_based": 768, "base_after": [1, 3, 2, 9, 6, 7, 0, 8, 5, 4], "reference": [1, 3, 2, 9, 6, 7, 0, 8, 5, 4], "positions_equal": 10}

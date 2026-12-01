@@ -1,0 +1,4 @@
+{"k": 4, "n": 16, "seed": 0, "vectorized": {"rounds": 80, "bytes": 15360, "sorted": true}, "elementwise": {"rounds": 640, "bytes": 15360, "sorted": true}, "round_ratio": 8.0}
+{"k": 4, "n": 16, "seed": 1, "vectorized": {"rounds": 80, "bytes": 15360, "sorted": true}, "elementwise": {"rounds": 640, "bytes": 15360, "sorted": true}, "round_ratio": 8.0}
+{"k": 5, "n": 32, "seed": 0, "vectorized": {"rounds": 120, "bytes": 46080, "sorted": true}, "elementwise": {"rounds": 1920, "bytes": 46080, "sorted": true}, "round_ratio": 16.0}
+{"k": 5, "n": 32, "seed": 1, "vectorized": {"rounds": 120, "bytes": 46080, "sorted": true}, "elementwise": {"rounds": 1920, "bytes": 46080, "sorted": true}, "round_ratio": 16.0}
