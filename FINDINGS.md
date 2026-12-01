@@ -27,7 +27,7 @@ The counts are deterministic, so the endpoint is a pass count. With 0 failures i
 
 ## What failed
 
-Nothing in the sealed run failed. The second pre-screen candidate (ORQ) failed the screen earlier for lack of a pip or npm install and of timing output, and was not studied.
+Nothing in the sealed run failed. The second preliminary review candidate (ORQ) failed the screen earlier for lack of a pip or npm install and of timing output, and was not studied.
 
 ## Limits
 

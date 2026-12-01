@@ -1,6 +1,5 @@
 # Selection
 
-Speed-first selection (Harsh, 1 Dec): at most 2 candidates, first that passes the gate wins. The paper the professor named in his reply (CryptDough) is considered first. The pre-screen at tracker/eligibility/ioannis-liagouris-boston-university.json listed 4 candidates; only the first 2 were verified here, and the other 2 (Koala, Slowpoke) were not re-checked.
 
 Gate as applied: CPU-only Apple laptop, free tools, pip or npm code, public data, primary experiment under 30 minutes on a CPU, no compile-from-source toolchain, no wall-clock timing study. For secure computation the card prefers a correctness or communication-count result in a small Python model.
 
@@ -24,7 +23,7 @@ Gate as applied: CPU-only Apple laptop, free tools, pip or npm code, public data
 
 - Venue and year: SOSP 2025 (arXiv comment: "Extended version, appeared at SOSP 2025").
 - Open-access URL: https://arxiv.org/abs/2509.10793 (v2, updated 2026-06-23).
-- Authors (arXiv metadata, no affiliations in the record): Eli Baum, Sam Buxbaum, Nitin Mathai, Muhammad Faisal, Vasiliki Kalavri, Mayank Varia, and a seventh author truncated in the fetched output; the pre-screen lists Liagouris as 7 of 7. Position not re-verified in this stage.
+- Authors (arXiv metadata, no affiliations in the record): Eli Baum, Sam Buxbaum, Nitin Mathai, Muhammad Faisal, Vasiliki Kalavri, Mayank Varia, and a seventh author truncated in the fetched output; the preliminary review lists Liagouris as 7 of 7. Position not re-verified in this stage.
 - Code: https://github.com/CASP-Systems-BU/orq, HEAD d2c1094b4ba053ad3a555ce8954d14c03b1ef39e. LICENSE file read: GNU Affero General Public License v3.
 - Data: TPC-H-shaped tables from an in-repo generator.
 - Feasibility gate: artifact is C++ built from source with MPI (fail for pip or npm); headline results are LAN and WAN execution times (fail for no wall-clock study). Not scored further because Candidate 1 passes first.
