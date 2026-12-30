@@ -1,5 +1,13 @@
 # Unslop review
 
+## Follow-up, 2026-12-30
+
+The opening now states the saved study size and one concrete large-input comparison. A three-cell result strip shows a small example, prediction agreement and equal byte counts before the interactive bench. The paper explanation and whole-sort figures moved into two labeled disclosures, with direct links that open them. The page states that it is a Python round-and-byte model and that the paper's Section 7 timing comparison remains unrun. Reading depth is stated as seven of 22 pages read in full.
+
+The scope disclosure is visible before the bench, and the case selector still drives the network, saved-run values and export. The three-cell strip stacks on narrow screens. This pass kept the network illustration, the one-accent palette and the user-started playback. No gradient, decorative animation or claim of CryptDough C++ performance was added.
+
+Reviewed screenshots: `qa/refresh-2026-12-30-review/desktop-home.png`, `phone-home.png`, `phone-text-250.png`, `tablet-text-200.png`. Local interaction and accessibility results are in `qa/refresh-2026-12-30-review/results.json`. Nine axe states reported zero violations. A screen-reader session and human usability study were not run.
+
 Checked against the Unslop signs list (Damir Sokolovsky, CC BY 4.0, commit 620163e) on 2026-12-01, from 3 QA screenshots: qa/screenshots/desktop-home.png, tablet-text-200.png and phone-text-250.png.
 
 ## Verdict

@@ -1,0 +1,123 @@
+{
+  "createdAt": "2026-12-30T18:20:47.227Z",
+  "url": "http://127.0.0.1:4402/",
+  "checks": [
+    {
+      "name": "desktop study and saved network render",
+      "passed": true,
+      "detail": "{\"w\":1440,\"d\":1440,\"h\":3081}"
+    },
+    {
+      "name": "axe desktop default",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "keyboard skip link receives focus",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "paper detail link opens disclosure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "axe paper detail open",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "extension detail link opens disclosure",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "phone has no overflow and screenshot renders",
+      "passed": true,
+      "detail": "{\"w\":390,\"d\":390,\"h\":4264}"
+    },
+    {
+      "name": "axe phone default",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "phone text at 250 percent stays within viewport",
+      "passed": true,
+      "detail": "{\"w\":390,\"d\":390,\"h\":12487}"
+    },
+    {
+      "name": "tablet has no overflow",
+      "passed": true,
+      "detail": "{\"w\":768,\"d\":768}"
+    },
+    {
+      "name": "axe tablet default",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "tablet text at 200 percent stays within viewport",
+      "passed": true,
+      "detail": "{\"w\":768,\"d\":768,\"h\":6056}"
+    },
+    {
+      "name": "saved-run and comparison selectors update the table",
+      "passed": true,
+      "detail": "60 runs listed; selected first and last saved seed"
+    },
+    {
+      "name": "axe comparison selected",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "layer playback starts, pauses and completes",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "comparison export passes the saved-data checker",
+      "passed": true,
+      "detail": "export check PASS (2 cases)"
+    },
+    {
+      "name": "axe dark scheme",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "reduced motion hides playback and shows the note",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "axe reduced motion",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "data load failure gives a retry action",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "axe load failure",
+      "passed": true,
+      "detail": "[]"
+    },
+    {
+      "name": "404 page has an explanatory heading",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "name": "axe 404",
+      "passed": true,
+      "detail": "[]"
+    }
+  ],
+  "browserErrors": [],
+  "axeViolations": []
+}

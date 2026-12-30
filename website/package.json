@@ -4,7 +4,7 @@
   "type": "module",
   "scripts": {
     "data": "python3 build/project_data.py",
-    "build": "npm run data && vite build",
+    "build": "vite build",
     "check": "python3 build/check_projection.py",
     "preview": "vite preview --host 127.0.0.1"
   },

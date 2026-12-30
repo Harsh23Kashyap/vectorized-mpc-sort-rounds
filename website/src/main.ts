@@ -127,6 +127,9 @@ function caseOptions(data: Data, selected: number): string {
 
 function render(data: Data): void {
   const first = data.cases.find((c) => c.n === Math.min(...data.cases.map((x) => x.n)))!;
+  const largest = data.cases.find((c) => c.n === Math.max(...data.cases.map((x) => x.n)))!;
+  const predictionMatches = data.cases.filter((c) => c.predicted_vectorized_rounds === c.vectorized.rounds).length;
+  const byteMatches = data.cases.filter((c) => c.vectorized.bytes === c.elementwise.bytes).length;
   const seeds = new Set(data.cases.map((c) => c.seed));
   const prefs = readPrefs(PREFS_KEY, { caseSeed: data.cases.at(-1)!.seed, compareSeed: first.seed });
   if (!seeds.has(prefs.caseSeed)) prefs.caseSeed = data.cases.at(-1)!.seed;
@@ -138,9 +141,9 @@ function render(data: Data): void {
   <section class="hero" aria-labelledby="q">
     <div class="hero-text">
       <h1 id="q">Does a vectorized compare-and-swap keep secure sorting rounds flat as n grows?</h1>
-      <p class="paper-says"><span class="kicker">What the paper showed</span> CryptDough (Section 5.2) argues that an element-wise compare-and-swap over secret shares takes O(n log|T|) rounds and the vectorized form O(log|T|), at equal bandwidth.</p>
-      <p class="finding"><span class="kicker">What our Python model measured</span> ${claim(data, "C1")}</p>
-      <p class="control"><span class="kicker">Control</span> ${claim(data, "C3")}</p>
+      <p class="paper-says"><span class="kicker">The paper's claim</span> CryptDough argues that one vectorized compare-and-swap keeps round depth independent of vector length, at the same bandwidth.</p>
+      <p class="finding"><span class="kicker">Study run</span> ${data.cases.length} saved sorts across five input sizes, measured in a local three-party Python model.</p>
+      <p class="control"><span class="kicker">At n = ${largest.n}</span> ${fmt(largest.vectorized.rounds)} vectorized rounds versus ${fmt(largest.elementwise.rounds)} element-wise. The byte counts match.</p>
       <p><a class="action" href="#bench">Open the sort bench</a></p>
     </div>
     <figure class="saved" aria-labelledby="saved-cap">
@@ -159,25 +162,16 @@ function render(data: Data): void {
     </figure>
   </section>
 
-  <div class="halves">
-    <section class="half" aria-labelledby="paper-h">
-      <h2 id="paper-h">The paper</h2>
-      <p>CryptDough is an analytics engine for secure multiparty computation. Data is split into shares held by three parties, and each AND gate costs one round of messages, so rounds set the pace.</p>
-      <p>Listing 1 calls the comparison once per pair, so rounds add up with vector length. Listing 2 passes the whole vector to one call, so all pairs share its rounds. Section 5.3 adds virtual vectors: strided views of one vector, with no copy.</p>
-      <h3>Reproduced at the primitive level: one compare-and-swap</h3>
-      <p>${claim(data, "C9")} ${claim(data, "C10")}</p>
-      <p class="note">The paper gives only big-O shapes, so this is not a replay of released numbers.</p>
-    </section>
-    <section class="half" aria-labelledby="ours-h">
-      <h2 id="ours-h">Our extension</h2>
-      <p>Sealed before the run: a whole bitonic sort of n = 2^k values, vectorized, takes 8 x k(k+1)/2 rounds at the element-wise sort's bytes.</p>
-      <h3>Whole sort, five sizes, twelve seeds each</h3>
-      <p>${claim(data, "C2")}</p>
-      <p>${claim(data, "C4")} ${claim(data, "C5")}</p>
-      <p>${claim(data, "C6")} ${claim(data, "C7")}</p>
-      <p>${claim(data, "C8")}</p>
-    </section>
-  </div>
+  <section class="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h">What the model says</h2>
+    <div class="glance-grid">
+      <article><span class="kicker">n = ${first.n} rounds</span><strong>${fmt(first.vectorized.rounds)} / ${fmt(first.elementwise.rounds)}</strong><p>Vectorized versus element-wise, with ${fmt(first.vectorized.bytes)} bytes in either run.</p></article>
+      <article><span class="kicker">Round prediction</span><strong>${predictionMatches} / ${data.cases.length}</strong><p>Whole-sort runs matched the saved prediction at all five sizes.</p></article>
+      <article><span class="kicker">Byte count</span><strong>${byteMatches} / ${data.cases.length} equal</strong><p>Both forms sent the same bytes in every saved run.</p></article>
+    </div>
+    <p class="note">This is a Python round-and-byte model, not a CryptDough C++ benchmark. Its Section 7 timing comparison remains unrun. The bench below lets you inspect and compare saved runs.</p>
+    <p><a href="#paper-details" data-open-details>Paper claim and primitive check</a> · <a href="#extension-details" data-open-details>Full sort results</a></p>
+  </section>
 
   <section id="bench" class="bench" aria-labelledby="bench-h" tabindex="-1">
     <h2 id="bench-h">Sort bench: whole-sort runs from the sealed evaluation</h2>
@@ -203,7 +197,27 @@ function render(data: Data): void {
   <section class="chart-sec" aria-labelledby="chart-title">
     <h2 id="chart-title">Rounds against input size, whole sort in the Python model</h2>
     <div id="chart" class="scroll-region" role="region" aria-label="Rounds chart" tabindex="0"></div>
+    <p class="chart-hint">On a narrow screen, scroll the chart sideways to see all five input sizes.</p>
     <p class="note">All twelve seeds at a size share each point. Bytes are equal for both forms.</p>
+  </section>
+
+  <section class="research-notes" aria-labelledby="research-notes-h">
+    <h2 id="research-notes-h">Paper and study details</h2>
+    <details id="paper-details"><summary>Paper claim and primitive-level check</summary>
+      <p>CryptDough is an analytics engine for secure multiparty computation. Data is split into shares held by three parties, and each AND gate costs one round of messages, so rounds set the pace.</p>
+      <p>Listing 1 calls the comparison once per pair, so rounds add up with vector length. Listing 2 passes the whole vector to one call, so all pairs share its rounds. Section 5.3 adds virtual vectors: strided views of one vector, with no copy.</p>
+      <h3>One compare-and-swap</h3>
+      <p>${claim(data, "C9")} ${claim(data, "C10")}</p>
+      <p class="note">The paper gives big-O shapes, so this is not a replay of released numbers.</p>
+    </details>
+    <details id="extension-details"><summary>Whole-sort extension and detailed results</summary>
+      <p>Before the run, the study predicted that a vectorized whole bitonic sort of n = 2^k values would take 8 × k(k+1)/2 rounds, at the element-wise sort's byte count.</p>
+      <h3>Five sizes, twelve seeds at each size</h3>
+      <p>${claim(data, "C2")}</p>
+      <p>${claim(data, "C4")} ${claim(data, "C5")}</p>
+      <p>${claim(data, "C6")} ${claim(data, "C7")}</p>
+      <p>${claim(data, "C8")}</p>
+    </details>
   </section>
 
   <section class="more" aria-labelledby="more-h">
@@ -213,7 +227,7 @@ function render(data: Data): void {
     </details>
     <details id="limits"><summary>Limits</summary>
       <p>${claim(data, "C11")}</p>
-      <p>Signed shares add one round per call in CryptDough, and the model has no sign step. Packing, threads and networking are outside the model. The validator reads sortedness as a stored boolean, since the result rows hold no output vectors. The clean rerun has a run log but no gzip receipt. Reading depth was express, with most of the paper skimmed.</p>
+      <p>Signed shares add one round per call in CryptDough, and the model has no sign step. Packing, threads and networking are outside the model. The validator reads sortedness as a stored boolean, since the result rows hold no output vectors. The clean rerun has a run log but no gzip receipt. I read 7 of the paper's 22 pages in full and skimmed the rest.</p>
     </details>
     <details id="evidence-files"><summary>Evidence files</summary>
       <ul>
@@ -233,6 +247,14 @@ function render(data: Data): void {
       </ul>
     </details>
   </section>`;
+
+  for (const link of app.querySelectorAll<HTMLAnchorElement>("[data-open-details]")) {
+    link.addEventListener("click", () => {
+      const target = document.querySelector<HTMLElement>(link.getAttribute("href") || "");
+      const details = target?.closest("details");
+      if (details) details.open = true;
+    });
+  }
 
   document.querySelector("#hash")!.textContent = data.data_sha256.slice(0, 16);
   document.querySelector("#ver")!.textContent = data.package_version;

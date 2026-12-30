@@ -2,6 +2,9 @@
 
 An independent study of one claim in CryptDough (arXiv 2608.17529v1), Sections 5.2 and 5.3. Section 5.2 argues that running every compare-and-swap of a sorting stage as one vectorized call keeps the round count independent of n, while one call per pair makes it grow with n, at the same bandwidth. This package checks that argument in a separately written pure-Python model of 3-party replicated boolean sharing (`src/rss3.py`) that counts rounds and bytes.
 
+Study site: https://harsh23kashyap.github.io/vectorized-mpc-sort-rounds/
+Repository: https://github.com/Harsh23Kashyap/vectorized-mpc-sort-rounds
+
 ## Question
 
 Does a vectorized bitonic sort take 8 x k(k+1)/2 rounds for n = 2^k inputs, with the same bytes as the element-wise sort, on a sealed cohort of 60 inputs?
@@ -41,12 +44,15 @@ The sealed evaluation itself (`scripts/run_eval.py <new run dir>`) refuses to ov
 ```
 cd website
 npm ci
-npm run build      # writes website/dist/
-npm run check      # projection check
+npm run build      # packages the checked-in data projection in website/dist/
+npm run check      # compares that projection with the validated results
+npm run data       # regenerates website/public/data.json when all sealed files are present
 npm run preview    # serves on 127.0.0.1
 ```
 
 `SITE_BASE` sets the base path (default `./`).
+
+The public checkout is missing `results/eval/run-1/receipt-eval.json.gz`. The checked-in projection still passes the projection check and builds as-is. `npm run data` stops at the missing receipt. It has not been recreated or inferred.
 
 ## Evidence labels
 

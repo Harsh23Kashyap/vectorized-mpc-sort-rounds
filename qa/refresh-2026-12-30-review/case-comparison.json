@@ -1,0 +1,52 @@
+{
+ "schema": 1,
+ "package_version": "1.0.0",
+ "data_sha256": "4e73b0d8e788b844b2d70df36781d9fc165585b888b9d69a62ac2de1a26cec1d",
+ "claim_ids": [
+  "C1",
+  "C2",
+  "C3",
+  "C4",
+  "C5"
+ ],
+ "exported_at": "2026-12-30T18:24:17.587Z",
+ "kind": "case-comparison",
+ "cases": [
+  {
+   "seed": 1000,
+   "k": 4,
+   "n": 16,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 80,
+   "vectorized": {
+    "rounds": 80,
+    "bytes": 15360,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 640,
+    "bytes": 15360,
+    "sorted": true
+   }
+  },
+  {
+   "seed": 1059,
+   "k": 8,
+   "n": 256,
+   "pass": true,
+   "mechanism_ok": true,
+   "predicted_vectorized_rounds": 288,
+   "vectorized": {
+    "rounds": 288,
+    "bytes": 884736,
+    "sorted": true
+   },
+   "elementwise": {
+    "rounds": 36864,
+    "bytes": 884736,
+    "sorted": true
+   }
+  }
+ ]
+}

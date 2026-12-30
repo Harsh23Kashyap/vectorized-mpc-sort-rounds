@@ -35,7 +35,7 @@ Cool ink-tinted neutrals, one accent (deep ink blue `#1f1f5f`) used for the vect
 
 ## Layout archetype
 
-Network sheet. First screen is a split: on the left the question, the paper's claim, our finding with its denominator and the control result; on the right the saved n = 16 run drawn as its bitonic network with the round clock and one Play action. Under it the paper half and our half sit side by side at desktop width and stack on narrow screens, each under a heading naming its own setting (primitive level for the paper's listings, whole sort for our extension). Then the sort bench (one application view): case list, evidence sheet, compare picker, export. Then the one measured chart (rounds against n, both forms, log scale). Then closed disclosures: methods, limits, evidence files, sources and licenses.
+Network sheet. The opening split pairs the question and concrete n = 256 comparison with the saved n = 16 network and its round clock. A three-part result strip puts the n = 16 example, prediction match count and equal-byte count in view. The sort bench follows, with one case selector, a second-run comparison and provenance export. The measured rounds chart comes next. Paper reproduction and whole-sort details sit in separate disclosures, followed by methods, limits, evidence files, sources and licenses.
 
 ## Signature visualisation
 
@@ -51,7 +51,7 @@ Only the user-started layer walk, 400 ms per layer, 10 steps, then it stops. No 
 
 ## Copy tone
 
-Plain sentences with denominators. The model is named as a Python model every time a result is stated, and the C++ engine and the Section 7 timings are called unrun where they come up. No hype, no exclamation marks, no em or en dashes.
+Short sentences with denominators. Distinguish saved observations from the C++ engine and the Section 7 timings, which are unrun. Say what the model measures before showing longer paper detail. No hype, no exclamation marks, no em or en dashes.
 
 ## Numbers
 
