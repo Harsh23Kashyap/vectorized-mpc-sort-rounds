@@ -48,7 +48,7 @@
       <div class="bench-col">
         <label for="case">Saved run</label>
         <select id="case">${N(e,i.caseSeed)}</select>
-        <div id="evidence" aria-live="polite" aria-label="Evidence sheet"></div>
+        <div id="evidence" role="region" aria-live="polite" aria-label="Evidence sheet"></div>
       </div>
       <div class="bench-col">
         <label for="compare">Compare with</label>
