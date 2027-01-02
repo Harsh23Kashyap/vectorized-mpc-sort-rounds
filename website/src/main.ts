@@ -80,31 +80,35 @@ function drawClock(host: HTMLElement, elemCalls: number, vecCalls: number): { ve
   return { vec, elem };
 }
 
-function drawChart(host: HTMLElement, data: Data): void {
+function roundsPlot(data: Data, compact: boolean): SVGElement {
   const sizes = [...new Set(data.cases.map((c) => c.n))].sort((a, b) => a - b);
   const pick = (n: number) => data.cases.find((c) => c.n === n)!;
-  const W = 640, H = 320, L = 72, R = 120, T = 20, B = 48;
+  const W = compact ? 280 : 640, H = 320;
+  const L = compact ? 29 : 72, R = compact ? 29 : 120, T = compact ? 36 : 20, B = 48;
   const xs = (n: number) => L + ((Math.log2(n) - Math.log2(sizes[0])) / (Math.log2(sizes.at(-1)!) - Math.log2(sizes[0]))) * (W - L - R);
   const lo = Math.log10(50), hi = Math.log10(50000);
   const ys = (v: number) => T + (1 - (Math.log10(v) - lo) / (hi - lo)) * (H - T - B);
-  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: "chart", role: "img", "aria-labelledby": "chart-title" });
+  const svg = el("svg", { viewBox: `0 0 ${W} ${H}`, class: compact ? "chart compact" : "chart wide", role: "img", "aria-labelledby": "chart-title" });
   for (const n of sizes) {
     svg.appendChild(el("line", { x1: xs(n), x2: xs(n), y1: T, y2: H - B, class: "grid" }));
     const t = el("text", { x: xs(n), y: H - B + 20, "text-anchor": "middle", class: "axis" }); t.textContent = String(n); svg.appendChild(t);
   }
   const xl = el("text", { x: (L + W - R) / 2, y: H - 6, "text-anchor": "middle", class: "axis" }); xl.textContent = "values sorted, n (log scale)"; svg.appendChild(xl);
-  const yl = el("text", { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "axis", transform: `rotate(-90 14 ${(T + H - B) / 2})` }); yl.textContent = "rounds (log scale)"; svg.appendChild(yl);
-  for (const [form, cls, label] of [["elementwise", "series-elem", "element-wise"], ["vectorized", "series-vec", "vectorized"]] as const) {
+  const yl = el("text", compact
+    ? { x: L, y: 14, class: "axis" }
+    : { x: 14, y: (T + H - B) / 2, "text-anchor": "middle", class: "axis", transform: `rotate(-90 14 ${(T + H - B) / 2})` });
+  yl.textContent = "rounds (log scale)";
+  svg.appendChild(yl);
+  for (const [form, cls] of [["elementwise", "series-elem"], ["vectorized", "series-vec"]] as const) {
     const pts = sizes.map((n) => [xs(n), ys(pick(n)[form].rounds)] as const);
     svg.appendChild(el("polyline", { points: pts.map((p) => p.join(",")).join(" "), class: `line ${cls}` }));
     sizes.forEach((n, i) => {
       svg.appendChild(el("circle", { cx: pts[i][0], cy: pts[i][1], r: 4, class: `dot ${cls}` }));
       const v = el("text", { x: pts[i][0], y: pts[i][1] - 10, "text-anchor": "middle", class: `val ${cls}` }); v.textContent = fmt(pick(n)[form].rounds); svg.appendChild(v);
     });
-    const last = pts.at(-1)!;
-    const name = el("text", { x: last[0] + 12, y: last[1] + 4, class: `name ${cls}` }); name.textContent = label; svg.appendChild(name);
+
   }
-  host.appendChild(svg);
+  return svg;
 }
 
 function evidenceRows(c: Case): string {
@@ -197,7 +201,7 @@ function render(data: Data): void {
   <section class="chart-sec" aria-labelledby="chart-title">
     <h2 id="chart-title">Rounds against input size, whole sort in the Python model</h2>
     <div id="chart" class="scroll-region" role="region" aria-label="Rounds chart" tabindex="0"></div>
-    <p class="chart-hint">On a narrow screen, scroll the chart sideways to see all five input sizes.</p>
+    <p class="chart-hint">Upper line: element-wise. Lower line: vectorized.</p>
     <p class="note">All twelve seeds at a size share each point. Bytes are equal for both forms.</p>
   </section>
 
@@ -291,7 +295,7 @@ function render(data: Data): void {
   applyMotion();
   reducedMotion.addEventListener("change", applyMotion);
 
-  drawChart(document.querySelector("#chart")!, data);
+  document.querySelector("#chart")!.replaceChildren(roundsPlot(data, false), roundsPlot(data, true));
 
   const caseSel = document.querySelector<HTMLSelectElement>("#case")!;
   const cmpSel = document.querySelector<HTMLSelectElement>("#compare")!;

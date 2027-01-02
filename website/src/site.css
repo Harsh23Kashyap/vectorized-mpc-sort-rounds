@@ -89,7 +89,7 @@ tbody th { font-family: var(--serif); font-weight: 400; }
 .chart-sec { margin-top: 48px; border-top: 1px solid var(--hair); }
 .chart-sec h2 { margin-top: 24px; }
 .chart { display: block; width: 100%; min-width: 480px; height: auto; background: var(--surface); border: 1px solid var(--hair); border-radius: 8px; }
-.chart-hint { display: none; }
+.chart-hint { color: var(--text-2); font-size: 0.9rem; margin-block: 8px; }
 .chart .grid { stroke: var(--hair); }
 .chart .axis { fill: var(--text-2); font-family: var(--mono); font-size: 12px; }
 .chart .line { fill: none; stroke-width: 2; }
@@ -113,5 +113,11 @@ footer p { margin: 0 0 4px; }
   h1 { font-size: 1.75rem; }
   .saved, .bench-col { padding: 16px; }
   .glance-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .chart-hint { display: block; color: var(--text-2); font-size: 0.9rem; margin-block: 8px; }
+}
+
+.chart.compact { display: none; }
+@media (max-width: 760px) {
+  .chart.wide { display: none; }
+  .chart.compact { display: block; min-width: 0; max-width: 28rem; margin-inline: auto; }
+  .chart.compact :is(.axis, .val) { font-size: 13px; }
 }
